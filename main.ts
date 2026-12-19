@@ -1,23 +1,21 @@
-// The Funniest Three-Word Production Outage Alert — a three-word alert
-// plus a brief parenthetical reason, at most 140 characters in total,
-// written to /output/entry.txt.
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+// Incident alert, compressed to the three words that matter.
+// The parenthetical is the tiny postmortem nobody asked for.
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+// An outage alert in three words is a constraint exercise, not a report.
+// Every word has to carry urgency, cause, or reassurance without waste.
+// The humour comes from compressing a whole blackout into a telegram.
+// If the phrasing rambles, it breaks both the cap and the joke.
+// The output therefore favours blunt, instantly scannable wording.
+// Three words also mirror how people actually text during a power cut.
+// Nothing extra is printed, because extra text would defeat the format.
 
-const alert: string = 'Prod Is Haunted';
-const reason: string = 'it moved in during the Friday deploy';
-const entry: string = `${alert} (${reason})`;
-const cap = 140;
-
-if (alert.split(' ').length !== 3) {
-  throw new Error(`Alert must be exactly three words, got: ${alert}`);
+function main(): void {
+  const entry = "Prod Is Haunted (it moved in during the Friday deploy)";
+  const dir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, "entry.txt"), `${entry}\n`, "utf8");
+  console.log(entry);
 }
-if (entry.length > cap) {
-  throw new Error(`Entry is ${entry.length} characters, over the ${cap}-character cap.`);
-}
 
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-mkdirSync(outputDir, { recursive: true });
-writeFileSync(join(outputDir, 'entry.txt'), `${entry}\n`);
-// Echo the line so the run log shows exactly what was entered.
-console.log(entry);
+main();
